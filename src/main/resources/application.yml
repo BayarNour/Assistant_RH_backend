@@ -1,0 +1,49 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: assistant-rh
+
+  # Configuration H2 Database
+  datasource:
+    url: jdbc:h2:mem:rhdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  # File Upload
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# Configuration Ollama
+ollama:
+  base-url: http://127.0.0.1:11434
+  model-name: qwen3:1.7b
+  timeout: 300s
+
+# Configuration RAG
+rag:
+  documents-path: ${user.home}/assistant-rh/documents
+  chunk-size: 500
+  chunk-overlap: 50
+
+# Logging
+logging:
+  level:
+    com.nour.assistantrh: DEBUG
+    dev.langchain4j: DEBUG
